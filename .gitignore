@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# transient screenshots (defense in depth — these are deleted at runtime anyway)
+tv_*.png
+
+# os
+.DS_Store

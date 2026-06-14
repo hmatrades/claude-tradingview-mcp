@@ -1,0 +1,50 @@
+[project]
+name = "claude-tradingview-mcp"
+version = "0.1.0"
+description = "Let Claude see your TradingView desktop charts via AppleScript. Read-only by construction — it can never place a trade."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aiden Hecker" }]
+keywords = ["mcp", "claude", "tradingview", "trading", "applescript", "macos", "read-only", "model-context-protocol"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+# Pinned floors (audit guidance: pin yfinance + deps). Lean by design — no AGPL.
+dependencies = [
+    "fastmcp>=2.0,<3",
+    "yfinance>=0.2.40",
+    "pandas>=2.0",
+    "numpy>=1.24",
+]
+
+[project.urls]
+Homepage = "https://github.com/hmatrades/claude-tradingview-mcp"
+Repository = "https://github.com/hmatrades/claude-tradingview-mcp"
+Issues = "https://github.com/hmatrades/claude-tradingview-mcp/issues"
+
+[project.scripts]
+claude-tradingview-mcp = "claude_tradingview_mcp.server:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claude_tradingview_mcp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/claude_tradingview_mcp/applescript" = "claude_tradingview_mcp/applescript"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
