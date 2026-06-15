@@ -19,7 +19,7 @@ classifiers = [
 ]
 # Pinned floors (audit guidance: pin yfinance + deps). Lean by design — no AGPL.
 dependencies = [
-    "fastmcp>=2.0,<3",
+    "fastmcp>=2.0,<4",
     "yfinance>=0.2.40",
     "pandas>=2.0",
     "numpy>=1.24",
